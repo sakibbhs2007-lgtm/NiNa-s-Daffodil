@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Department of English - Attendance</title>
+<style>
+:root{--bg:#ffe9f1;--card:#fff7fa;--line:#f7c6d9;--dark:#0b2a6f;--txt:#5a2a41;--pink:#ff7aa8;color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.hero{position:relative;overflow:hidden;text-align:center;padding:calc(34px + env(safe-area-inset-top,0px)) 16px 54px;background:linear-gradient(135deg,#ffb3d0,#ffd9e8 55%,#ffe9f1);border-radius:0 0 40px 40px}
+.hero .hello{display:inline-block;margin:2px 0 10px;background:var(--dark);color:#fff;border-radius:999px;padding:5px 18px;font-size:14px;font-weight:700;letter-spacing:1px}
+.hero h1{margin:0 0 6px;font-size:clamp(32px,9vw,54px);font-weight:900;line-height:1.1;color:var(--dark);background:linear-gradient(90deg,#0b2a6f,#ff7aa8,#0b2a6f);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 4s linear infinite}
+.hero p{margin:0;font-size:16px;font-weight:600;position:relative}
+.hero p b{color:var(--dark);font-size:1.25em;letter-spacing:.5px}
+.hero>*{position:relative;z-index:1}
+.bubble{position:absolute;bottom:-40px;border-radius:50%;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);animation:rise linear infinite;z-index:0}
+.date{display:inline-block;margin-top:12px;background:#fff;border-radius:999px;padding:6px 16px;font-size:13px;font-weight:700;color:var(--dark);box-shadow:0 4px 12px rgba(11,42,111,.12)}
+.panel{max-width:640px;margin:-34px auto 0;padding:0 12px;position:relative}
+.box{background:#fff;border-radius:22px;padding:14px;box-shadow:0 8px 24px rgba(255,122,168,.25)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats div{background:var(--card);border-radius:14px;padding:8px 4px}
+.stats b{display:block;font-size:26px;color:var(--dark)}
+.stats small{font-size:12px;font-weight:600;opacity:.75}
+.progress{height:8px;background:var(--line);border-radius:99px;margin:12px 0;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--dark);border-radius:99px;transition:width .4s}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+.ctrl input{flex:1 1 100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;font-size:16px;background:var(--card);color:var(--txt)}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 16px;font-weight:700}
+.send{background:var(--dark);color:#fff;flex:1}
+.ghost{background:#fff;color:var(--txt);border:1.5px solid var(--line)}
+.sticky{position:sticky;top:0;z-index:5;padding:10px 12px;max-width:640px;margin:0 auto;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.chips{background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:14px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-height:92px;overflow-y:auto;backdrop-filter:blur(6px)}
+.chips .lbl{font-size:13px;font-weight:800;margin-right:4px}
+.chips .none{font-size:13px;opacity:.55}
+.chip{background:var(--dark);color:#fff;border-radius:999px;padding:3px 11px;font-weight:700;font-size:14px;animation:chipin .35s ease}
+.wrap{max-width:640px;margin:0 auto;padding:4px 12px 40px}
+.head,.row{display:grid;grid-template-columns:52px 1fr 108px;gap:8px;align-items:center}
+.head{font-weight:800;padding:6px 12px;font-size:14px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin-bottom:8px;transition:background .25s,color .25s,transform .15s}
+.row .roll{font-weight:800;font-size:18px}
+.row input{width:100%;border:1px dashed var(--line);border-radius:8px;padding:8px;background:transparent;color:inherit;font-size:15px}
+.row input::placeholder{color:inherit;opacity:.45}
+.pbtn{background:#fff;color:var(--txt);border:1px solid var(--line);width:100%;padding:9px 6px}
+.row.on{background:var(--dark);color:#fff;border-color:var(--dark);transform:scale(1.01)}
+.row.on .pbtn{background:#fff;color:var(--dark)}
+.row.on input{border-color:rgba(255,255,255,.4)}
+#thanks{position:fixed;inset:0;background:linear-gradient(160deg,#ffd3e4,#ffe9f1 60%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transform:translateY(100%);transition:transform .8s cubic-bezier(.2,.8,.2,1);z-index:20;overflow:hidden}
+#thanks.show{transform:translateY(0)}
+#thanks .big{font-size:clamp(28px,7vw,48px);font-weight:800;color:var(--dark);opacity:0;transform:translateX(80px)}
+#thanks .nina{font-size:clamp(34px,9vw,64px);font-weight:900;color:var(--pink);opacity:0;transform:scale(.4)}
+#thanks .tick{width:90px;height:90px;border-radius:50%;background:var(--dark);color:#fff;font-size:48px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;opacity:0}
+#thanks.show .tick{animation:pop .7s .6s forwards}
+#thanks.show .big{animation:slideIn .8s 1.1s forwards}
+#thanks.show .nina{animation:grow .8s 1.6s forwards}
+#thanks .wl{margin-top:26px;opacity:0;background:#25d366;color:#fff;padding:12px 22px;border-radius:14px;font-weight:700;text-decoration:none}
+#thanks.show .wl{animation:fade .6s 2.4s forwards}
+#thanks button{margin-top:14px;opacity:0}
+#thanks.show button{animation:fade .6s 2.6s forwards}
+.heart{position:absolute;bottom:-40px;font-size:24px;animation:float 6s linear infinite;opacity:.7}
+@keyframes shine{to{background-position:-200% 0}}
+@keyframes rise{to{transform:translateY(-330px) translateX(20px);opacity:0}}
+@keyframes chipin{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes pop{0%{transform:scale(0);opacity:0}70%{transform:scale(1.2);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes slideIn{to{opacity:1;transform:translateX(0)}}
+@keyframes grow{to{opacity:1;transform:scale(1)}}
+@keyframes fade{to{opacity:1}}
+@keyframes float{to{transform:translateY(-120vh) rotate(25deg);opacity:0}}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+  <h1>Department of English</h1>
+  <div class="hello">Honours 1st Year</div>
+  <p>Designed with soul by <b>NiNa</b></p>
+  <p>A NiNa's Venture</p>
+  <div class="date" id="date"></div>
+</header>
+
+<section class="panel"><div class="box">
+  <div class="stats">
+    <div><b id="cnt">0</b><small>Present</small></div>
+    <div><b id="abs">90</b><small>Absent</small></div>
+    <div><b>90</b><small>Total</small></div>
+  </div>
+  <div class="progress"><i id="bar"></i></div>
+  <div class="ctrl">
+    <input id="wa" type="tel" placeholder="WhatsApp number (01922506609)">
+    <button class="send" id="send">Send on WhatsApp</button>
+    <button class="ghost" id="reset">Reset</button>
+  </div>
+</div></section>
+
+<div class="sticky"><div class="chips" id="chips"></div></div>
+
+<div class="wrap">
+  <div class="head"><div>Roll</div><div>Name</div><div>Present</div></div>
+  <div id="list"></div>
+</div>
+
+<div id="thanks">
+  <div class="tick">&check;</div>
+  <div class="big">Thank you for choosing essence.</div>
+  <div class="nina">- NiNa</div>
+  <a id="wlink" class="wl" href="#" target="_top">Open WhatsApp</a>
+  <button class="ghost" id="copy">Copy message</button>
+  <button class="send" id="back">Back to main page</button>
+</div>
+
+<script>
+(function(){
+  var KEY="nina_att_v2", state={names:{},present:{},order:[],wa:""}, lastMsg="";
+  try{var s=localStorage.getItem(KEY); if(s) state=JSON.parse(s);}catch(e){}
+  state.names=state.names||{}; state.present=state.present||{}; state.order=state.order||[];
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  function $(id){return document.getElementById(id);}
+  var list=$("list"), wa=$("wa"), thanks=$("thanks");
+  wa.value="01922506609";
+  $("date").textContent=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+
+  function sprinkle(el,n,cls){
+    for(var i=0;i<n;i++){var h=document.createElement("div");h.className=cls;h.textContent=i%2?"\u{1F497}":"\u{1F338}";
+      h.style.left=(Math.random()*95)+"%";h.style.animationDelay=(Math.random()*6)+"s";h.style.animationDuration=(5+Math.random()*4)+"s";el.appendChild(h);}
+  }
+  (function(){var hero=$("hero");for(var i=0;i<14;i++){var b=document.createElement("div");b.className="bubble";var z=8+Math.random()*22;
+    b.style.width=b.style.height=z+"px";b.style.left=(Math.random()*96)+"%";b.style.animationDuration=(5+Math.random()*5)+"s";b.style.animationDelay=(Math.random()*6)+"s";hero.appendChild(b);}})();
+  sprinkle(thanks,14,"heart");
+
+  function update(){
+    var n=0; for(var k in state.present) if(state.present[k]) n++;
+    $("cnt").textContent=n; $("abs").textContent=90-n; $("bar").style.width=(n/90*100)+"%";
+    state.order=state.order.filter(function(x){return state.present[x];});
+    for(var k2 in state.present) if(state.present[k2] && state.order.indexOf(+k2)<0) state.order.push(+k2);
+    var c=$("chips"); c.innerHTML='<span class="lbl">Present Roll:</span>';
+    if(!state.order.length) c.innerHTML+='<span class="none">Not just chosen. Felt.</span>';
+    state.order.forEach(function(x){var sp=document.createElement("span");sp.className="chip";sp.textContent=x;c.appendChild(sp);});
+    c.scrollTop=c.scrollHeight;
+  }
+
+  for(let r=1;r<=90;r++){
+    let row=document.createElement("div"); row.className="row"+(state.present[r]?" on":"");
+    row.innerHTML='<div class="roll">'+r+'</div><input type="text" placeholder="Name"><button class="pbtn">'+(state.present[r]?"Present \u2713":"Present")+'</button>';
+    let inp=row.querySelector("input"), btn=row.querySelector("button");
+    inp.value=state.names[r]||"";
+    inp.addEventListener("input",function(){state.names[r]=inp.value;save();});
+    btn.addEventListener("click",function(){
+      state.present[r]=!state.present[r];
+      if(state.present[r]){ if(state.order.indexOf(r)<0) state.order.push(r); }
+      else { state.order=state.order.filter(function(x){return x!==r;}); }
+      row.classList.toggle("on",!!state.present[r]);
+      btn.textContent=state.present[r]?"Present \u2713":"Present";
+      save(); update();
+    });
+    list.appendChild(row);
+  }
+  update();
+
+  $("reset").addEventListener("click",function(){
+    state.present={}; state.order=[]; save(); update();
+    document.querySelectorAll(".row").forEach(function(r){r.classList.remove("on");r.querySelector("button").textContent="Present";});
+  });
+
+  $("send").addEventListener("click",function(){
+    var rolls=[]; for(var r=1;r<=90;r++) if(state.present[r]) rolls.push(r);
+    var num=(wa.value||"").replace(/\D/g,"");
+    if(!num){alert("Age WhatsApp number din.");wa.focus();return;}
+    if(num.indexOf("880")!==0){ if(num.charAt(0)==="0") num=num.slice(1); num="880"+num; }
+    var msg="Department Of English\nTodays Attendences:\n"+(rolls.length?rolls.join(", "):"None");
+    var url="https://wa.me/"+num+"?text="+encodeURIComponent(msg);
+    lastMsg=msg; $("wlink").href=url; $("copy").textContent="Copy message";
+    thanks.classList.remove("show"); void thanks.offsetWidth; thanks.classList.add("show");
+    clearTimeout(window._go);
+    window._go=setTimeout(function(){ if(thanks.classList.contains("show")){ window.location.href=url; } },3500);
+  });
+
+  $("copy").addEventListener("click",function(){
+    var b=this,t=document.createElement("textarea");t.value=lastMsg;document.body.appendChild(t);t.select();
+    try{document.execCommand("copy");b.textContent="Copied \u2713";}catch(e){b.textContent="Copy hoyni";}
+    document.body.removeChild(t);
+  });
+  $("back").addEventListener("click",function(){clearTimeout(window._go);thanks.classList.remove("show");});
+})();
+</script>
+</body>
+</html>
+```
+
